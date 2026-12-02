@@ -32,6 +32,10 @@ const siteUrl = site.url.replace(/\/$/, "");
 const tagline = ["Cybersecurity and network engineering,", "focused on secure, scalable systems."];
 const focus = ["Cybersecurity", "Governance, Risk & Compliance (GRC)", "Artificial Intelligence"];
 
+// Cards to show in README.md. Every card is still built into assets/ on each
+// sync, so setting one back to true and running `npm run build` shows it.
+const show = { work: false, education: false };
+
 // Buttons: the site's own sections, then its socials. GitHub links are left
 // out because the profile is already on GitHub.
 const buttons = [
@@ -439,11 +443,13 @@ function readme() {
 ${links}
 </p>
 
-${card("about", aboutTitle())}
-
-${card("experience", `Work Experience. ${site.work.map(describeWork).join(" ")}`)}
-
-${card("education", `Education. ${site.education.map(describeEducation).join(" ")}`)}
+${[
+		card("about", aboutTitle()),
+		show.work && card("experience", `Work Experience. ${site.work.map(describeWork).join(" ")}`),
+		show.education && card("education", `Education. ${site.education.map(describeEducation).join(" ")}`),
+	]
+		.filter(Boolean)
+		.join("\n\n")}
 `;
 	writeFileSync(join(root, "README.md"), text);
 	console.log("README.md");
