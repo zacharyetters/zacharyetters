@@ -10,6 +10,7 @@
 // (the tagline, focus areas and site links) is set below.
 // Run `npm run build` after either changes.
 
+import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -167,9 +168,17 @@ ${this.parts.join("\n")}
 	}
 }
 
+// Each file name carries a hash of its contents, like the website's Open Graph
+// images. GitHub serves README images with a 5-minute cache, so a changed card
+// gets a new URL and shows up at once instead of after the cache expires.
+const files = new Map(); // "about" -> "about-3f9a1c2b.svg"
+
 async function save(name, svg) {
-	writeFileSync(join(out, `${name}.svg`), svg);
-	console.log(`assets/${name}.svg  ${(svg.length / 1024).toFixed(1)} KB`);
+	const hash = createHash("sha256").update(svg).digest("hex").slice(0, 8);
+	const file = `${name}-${hash}.svg`;
+	files.set(name, file);
+	writeFileSync(join(out, file), svg);
+	console.log(`assets/${file}  ${(svg.length / 1024).toFixed(1)} KB`);
 }
 
 const lucideIcon = (name) => ({ type: "lucide", name });
@@ -419,12 +428,12 @@ const alt = (s) => esc(s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"'));
 
 function readme() {
 	const links = buttons
-		.map((b) => `  <a href="${esc(b.link)}"><img src="assets/${buttonFile(b.text)}.svg" height="40" alt="${alt(b.text)}"></a>`)
+		.map((b) => `  <a href="${esc(b.link)}"><img src="assets/${files.get(buttonFile(b.text))}" height="40" alt="${alt(b.text)}"></a>`)
 		.join("\n");
-	const card = (file, title) => `<img src="assets/${file}.svg" width="100%" alt="${alt(title)}">`;
+	const card = (file, title) => `<img src="assets/${files.get(file)}" width="100%" alt="${alt(title)}">`;
 	const text = `<!-- Built by scripts/generate.mjs from content/site.json. Run \`npm run sync\` and \`npm run build\` instead of editing this file. -->
 
-<a href="${esc(siteUrl)}"><img src="assets/header.svg" width="100%" alt="${alt(headerTitle())}"></a>
+<a href="${esc(siteUrl)}"><img src="assets/${files.get("header")}" width="100%" alt="${alt(headerTitle())}"></a>
 
 <p>
 ${links}
