@@ -1,0 +1,17 @@
+{
+  "name": "zacharyetters-profile",
+  "private": true,
+  "type": "module",
+  "description": "Builds the GitHub profile README from the content published at zacharyetters.com/profile.json.",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "build": "node scripts/generate.mjs"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "^1.2.163",
+    "@iconify-json/simple-icons": "^1.2.105",
+    "@iconify/utils": "^3.1.7",
+    "fontkit": "^3.0.0",
+    "subset-font": "^2.10.0"
+  }
+}

@@ -1,22 +1,17 @@
-# Hi, I'm Zachary 👋
+<!-- Built by scripts/generate.mjs from content/site.json. Run `npm run sync` and `npm run build` instead of editing this file. -->
 
-I'm a cybersecurity and network engineering professional focused on designing secure and scalable systems.
+<a href="https://www.zacharyetters.com"><img src="assets/header.svg" width="100%" alt="Zachary Etters: Cybersecurity and network engineering, focused on secure, scalable systems. M.S Cybersecurity at PSU, IT Consultant, State College, PA."></a>
 
-- 🎓 Pursuing an M.S. in Cybersecurity Analytics and Operations at Penn State
-- 💼 Security Analyst Intern at Blue Mountain
-- 🧪 Experienced in log analysis, alerting platforms, and building virtualization environments
+<p>
+  <a href="https://www.zacharyetters.com"><img src="assets/button-zacharyetters-com.svg" height="40" alt="zacharyetters.com"></a>
+  <a href="https://www.zacharyetters.com/blog"><img src="assets/button-blog.svg" height="40" alt="Blog"></a>
+  <a href="https://www.zacharyetters.com/projects"><img src="assets/button-projects.svg" height="40" alt="Projects"></a>
+  <a href="https://www.linkedin.com/in/zacharyetters/"><img src="assets/button-linkedin.svg" height="40" alt="LinkedIn"></a>
+  <a href="https://www.zacharyetters.com/rss.xml"><img src="assets/button-rss-feed.svg" height="40" alt="RSS Feed"></a>
+</p>
 
-<!--
-**zacharyetters/zacharyetters** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<img src="assets/about.svg" width="100%" alt="About me. Hi, I'm Zachary. I'm a cybersecurity and networking student currently pursuing my Master's at Penn State. I use this portfolio to share projects, write-ups, and things I'm learning about security and infrastructure. I'm especially interested in threat detection, network design, and building environments that are both secure and reliable. Thanks for visiting. Focus areas: Cybersecurity; Governance, Risk &amp; Compliance (GRC); Artificial Intelligence.">
 
-Here are some ideas to get you started:
+<img src="assets/experience.svg" width="100%" alt="Work Experience. Security Analyst Intern, Blue Mountain Quality Resources, June 2026 - July 2026. Collaborated with the Information Security and Information Technology teams to gain a holistic understanding of enterprise IT. IT Consultant, Self-Employed, September 2019 - Present. Providing IT consulting and support for my local community.">
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<img src="assets/education.svg" width="100%" alt="Education. Master of Science (M.S) in Cybersecurity Analytics and Operations, The Pennsylvania State University, Expected December 2026, GPA: 4.0. Bachelor of Science (B.S) in Network Administration and Engineering Technology, Pennsylvania College of Technology, May 2025, GPA: 3.78. Associate of Applied Science (A.A.S) in Network and User Support, Pennsylvania College of Technology, May 2024, GPA: 3.75.">
