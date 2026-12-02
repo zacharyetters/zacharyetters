@@ -29,7 +29,7 @@ const siteUrl = site.url.replace(/\/$/, "");
 
 // Profile-only text that the website does not publish.
 const tagline = ["Cybersecurity and network engineering,", "focused on secure, scalable systems."];
-const focus = ["Threat detection", "Log analysis", "Alerting platforms", "Network design", "Virtualization"];
+const focus = ["Cybersecurity", "Governance, Risk & Compliance (GRC)", "Network Design", "Artificial Intelligence"];
 
 // Buttons: the site's own sections, then its socials. GitHub links are left
 // out because the profile is already on GitHub.
@@ -302,7 +302,7 @@ async function header() {
 // ---------------------------------------------------------------- about
 
 function aboutTitle() {
-	return `About me. ${site.about.join(" ")} Focus areas: ${focus.join(", ")}.`;
+	return `About me. ${site.about.join(" ")} Focus areas: ${focus.join("; ")}.`;
 }
 
 async function aboutCard() {
