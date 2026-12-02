@@ -76,7 +76,6 @@
 			"degreeType": "Master of Science (M.S)",
 			"degree": "Cybersecurity Analytics and Operations",
 			"school": "The Pennsylvania State University",
-			"location": "University Park, PA",
 			"gpa": "GPA: 4.0",
 			"graduation": "Expected December 2026"
 		},
@@ -84,7 +83,6 @@
 			"degreeType": "Bachelor of Science (B.S)",
 			"degree": "Network Administration and Engineering Technology",
 			"school": "Pennsylvania College of Technology",
-			"location": "Williamsport, PA",
 			"gpa": "GPA: 3.78",
 			"graduation": "May 2025"
 		},
@@ -92,7 +90,6 @@
 			"degreeType": "Associate of Applied Science (A.A.S)",
 			"degree": "Network and User Support",
 			"school": "Pennsylvania College of Technology",
-			"location": "Williamsport, PA",
 			"gpa": "GPA: 3.75",
 			"graduation": "May 2024"
 		}
