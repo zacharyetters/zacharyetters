@@ -1,100 +1,43 @@
-// Builds the SVG cards in assets/ that make up the profile README.
+// Builds README.md and the SVG cards in assets/ that make up the profile.
 // They copy the look of https://www.zacharyetters.com: #121212 cards with a
 // #353535 border on a #0b0b0b page, the #8552f4 accent, Geist Mono headings,
 // Geist body text and the glowing "zachary's_portfolio_" letter background.
 // Fonts are subset to the characters each card uses and embedded, so the
 // cards render the same everywhere GitHub shows them.
 //
-// Edit the content below, then run `npm run build`.
+// The content comes from content/site.json, which `npm run sync` fetches from
+// https://www.zacharyetters.com/profile.json. Text that only the profile uses
+// (the tagline, focus areas and site links) is set below.
+// Run `npm run build` after either changes.
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { icons as lucide } from "@iconify-json/lucide";
+import { icons as simpleIcons } from "@iconify-json/simple-icons";
+import { getIconData } from "@iconify/utils";
 import * as fontkit from "fontkit";
 import subsetFont from "subset-font";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "assets");
-mkdirSync(out, { recursive: true });
 
 // ---------------------------------------------------------------- content
 
-const site = "https://www.zacharyetters.com";
+const site = JSON.parse(readFileSync(join(root, "content/site.json"), "utf8"));
+const siteUrl = site.url.replace(/\/$/, "");
 
-const profile = {
-	name: "Zachary Etters",
-	tagline: [
-		"Cybersecurity and network engineering,",
-		"focused on secure, scalable systems.",
-	],
-	overview: [
-		{ icon: "graduation-cap", text: "M.S. Cybersecurity at PSU" },
-		{ icon: "briefcase-business", text: "IT Consultant" },
-		{ icon: "earth", text: "State College, PA" },
-	],
-};
+// Profile-only text that the website does not publish.
+const tagline = ["Cybersecurity and network engineering,", "focused on secure, scalable systems."];
+const focus = ["Threat detection", "Log analysis", "Alerting platforms", "Network design", "Virtualization"];
 
-const about = {
-	paragraphs: [
-		"Hi, I’m Zachary.",
-		"I’m a cybersecurity and networking student pursuing my Master’s in Cybersecurity Analytics and Operations at Penn State. I share projects, write-ups, and the things I’m learning about security and infrastructure on my site.",
-		"I’m especially interested in threat detection, network design, and building environments that are both secure and reliable.",
-	],
-	focus: [
-		"Threat detection",
-		"Log analysis",
-		"Alerting platforms",
-		"Network design",
-		"Virtualization",
-	],
-};
-
-const work = [
-	{
-		duration: "June 2026 - July 2026",
-		title: "Security Analyst Intern",
-		company: "Blue Mountain Quality Resources",
-		description:
-			"Collaborated with the Information Security and Information Technology teams to gain a holistic understanding of enterprise IT.",
-	},
-	{
-		duration: "September 2019 - Present",
-		title: "IT Consultant",
-		company: "Self-Employed",
-		description: "Providing IT consulting and support for my local community.",
-	},
-];
-
-const education = [
-	{
-		graduation: "Expected December 2026",
-		degreeType: "Master of Science (M.S.)",
-		degree: "Cybersecurity Analytics and Operations",
-		school: "The Pennsylvania State University",
-		gpa: "GPA: 4.0",
-	},
-	{
-		graduation: "May 2025",
-		degreeType: "Bachelor of Science (B.S.)",
-		degree: "Network Administration and Engineering Technology",
-		school: "Pennsylvania College of Technology",
-		gpa: "GPA: 3.78",
-	},
-	{
-		graduation: "May 2024",
-		degreeType: "Associate of Applied Science (A.A.S.)",
-		degree: "Network and User Support",
-		school: "Pennsylvania College of Technology",
-		gpa: "GPA: 3.75",
-	},
-];
-
+// Buttons: the site's own sections, then its socials. GitHub links are left
+// out because the profile is already on GitHub.
 const buttons = [
-	{ file: "button-website", icon: "globe", text: "zacharyetters.com" },
-	{ file: "button-blog", icon: "notebook-pen", text: "Blog" },
-	{ file: "button-projects", icon: "folder-git-2", text: "Projects" },
-	{ file: "button-linkedin", icon: "linkedin", text: "LinkedIn" },
-	{ file: "button-rss", icon: "rss", text: "RSS" },
+	{ icon: { type: "lucide", name: "globe" }, text: new URL(siteUrl).hostname.replace(/^www\./, ""), link: siteUrl },
+	{ icon: { type: "lucide", name: "notebook-pen" }, text: "Blog", link: `${siteUrl}/blog` },
+	{ icon: { type: "lucide", name: "folder-git-2" }, text: "Projects", link: `${siteUrl}/projects` },
+	...site.socials.filter((s) => new URL(s.link).hostname !== "github.com"),
 ];
 
 // ---------------------------------------------------------------- theme
@@ -157,8 +100,6 @@ function wrap(str, family, weight, size, width) {
 	return lines;
 }
 
-const icons = JSON.parse(readFileSync(join(root, "scripts/icons.json"), "utf8"));
-
 // ---------------------------------------------------------------- svg helpers
 
 const esc = (s) =>
@@ -167,6 +108,14 @@ const esc = (s) =>
 		.replace(/</g, "&lt;")
 		.replace(/>/g, "&gt;")
 		.replace(/"/g, "&quot;");
+
+/** Returns the inner SVG of a lucide or Simple Icons icon, as the site's Icon.astro does. */
+function iconBody({ type, name }) {
+	const set = type === "simple-icons" ? simpleIcons : lucide;
+	const data = getIconData(set, name);
+	if (!data) throw new Error(`Unknown ${type} icon: ${name}`);
+	return data.body;
+}
 
 /** Collects the text drawn in one SVG so its fonts can be subset to it. */
 class Canvas {
@@ -185,10 +134,9 @@ class Canvas {
 			`<text x="${x}" y="${y}" class="${key}${cls ? ` ${cls}` : ""}" font-size="${size}" fill="${fill}"${extra}>${esc(str)}</text>`,
 		);
 	}
-	icon(name, x, y, size, fill = color.primary) {
-		if (!icons[name]) throw new Error(`Unknown icon: ${name}`);
+	icon(icon, x, y, size, fill = color.primary) {
 		this.add(
-			`<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 24 24" color="${fill}">${icons[name]}</svg>`,
+			`<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 24 24" color="${fill}">${iconBody(icon)}</svg>`,
 		);
 	}
 	async fontCss() {
@@ -224,9 +172,11 @@ async function save(name, svg) {
 	console.log(`assets/${name}.svg  ${(svg.length / 1024).toFixed(1)} KB`);
 }
 
-/** Draws a site-style card frame and section heading; returns the y below it. */
+const lucideIcon = (name) => ({ type: "lucide", name });
+
+/** Draws a site-style section heading; returns the y below it. */
 function cardHeading(c, icon, title) {
-	c.icon(icon, PAD, PAD + 1, 28);
+	c.icon(lucideIcon(icon), PAD, PAD + 1, 28);
 	c.text(title, PAD + 42, PAD + 24, { family: "mono", weight: 700, size: 28, fill: color.text });
 	return PAD + 24 + 22;
 }
@@ -245,6 +195,10 @@ function mulberry32(seed) {
 		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
 		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 	};
+}
+
+function headerTitle() {
+	return `${site.name}: ${tagline.join(" ")} ${site.overview.map((o) => o.text).join(", ")}.`;
 }
 
 async function header() {
@@ -301,15 +255,15 @@ async function header() {
 	// Left: eyebrow, name, tagline, accent bar.
 	const left = card.x + 40;
 	c.add(`<rect x="${left}" y="70" width="11" height="11" fill="${color.primary}"/>`);
-	c.text("ZACHARYETTERS.COM", left + 22, 81, {
+	c.text(new URL(siteUrl).hostname.replace(/^www\./, "").toUpperCase(), left + 22, 81, {
 		family: "mono",
 		weight: 500,
 		size: 15,
 		fill: color.primaryLight,
 		extra: ' letter-spacing="3"',
 	});
-	c.text(profile.name, left - 3, 146, { family: "mono", weight: 700, size: 52, fill: color.text });
-	profile.tagline.forEach((line, n) => {
+	c.text(site.name, left - 3, 146, { family: "mono", weight: 700, size: 52, fill: color.text });
+	tagline.forEach((line, n) => {
 		c.text(line, left, 188 + n * 28, { size: 19, fill: color.muted });
 	});
 	c.add(`<rect x="${left}" y="236" width="150" height="4" fill="url(#bar)"/>`);
@@ -325,8 +279,9 @@ async function header() {
 		fill: color.faint,
 		extra: ' letter-spacing="3"',
 	});
-	profile.overview.forEach((item, n) => {
-		const y = 136 + n * 42;
+	const step = site.overview.length > 3 ? 32 : 42;
+	site.overview.slice(0, 4).forEach((item, n) => {
+		const y = 136 + n * step;
 		c.icon(item.icon, right, y - 18, 24);
 		c.text(item.text, right + 36, y, { size: 18, fill: color.text });
 	});
@@ -341,17 +296,20 @@ async function header() {
 		".glyph{opacity:.25;animation:pulse 8s ease-in-out infinite}" +
 		"@keyframes pulse{0%,100%{opacity:.18}45%,55%{opacity:1}}" +
 		"@media (prefers-reduced-motion:reduce){.glyph{animation:none;opacity:.8}}";
-	const title = `${profile.name}: ${profile.tagline.join(" ")} ${profile.overview.map((o) => o.text).join(", ")}.`;
-	await save("header", await c.render(W, H, title, css, defs));
+	await save("header", await c.render(W, H, headerTitle(), css, defs));
 }
 
 // ---------------------------------------------------------------- about
+
+function aboutTitle() {
+	return `About me. ${site.about.join(" ")} Focus areas: ${focus.join(", ")}.`;
+}
 
 async function aboutCard() {
 	const c = new Canvas();
 	let y = cardHeading(c, "user", "About me");
 	const width = W - PAD * 2;
-	for (const p of about.paragraphs) {
+	for (const p of site.about) {
 		y += 14;
 		for (const line of wrap(p, "sans", 400, 18, width)) {
 			y += 29;
@@ -371,7 +329,7 @@ async function aboutCard() {
 	y += 22;
 	let x = PAD;
 	const chipH = 32;
-	for (const tag of about.focus) {
+	for (const tag of focus) {
 		const w = measure(tag, "mono", 500, 14) + 24;
 		if (x + w > W - PAD) {
 			x = PAD;
@@ -386,11 +344,13 @@ async function aboutCard() {
 	y += chipH + PAD;
 
 	c.parts.unshift(frame(y));
-	const title = `About me. ${about.paragraphs.join(" ")} Focus areas: ${about.focus.join(", ")}.`;
-	await save("about", await c.render(W, y, title));
+	await save("about", await c.render(W, y, aboutTitle()));
 }
 
 // ---------------------------------------------------------------- timeline cards
+
+const describeWork = (j) => `${j.title}, ${j.company}, ${j.duration}. ${j.description}`;
+const describeEducation = (s) => `${s.degreeType} in ${s.degree}, ${s.school}, ${s.graduation}, ${s.gpa}.`;
 
 async function listCard(name, icon, heading, entries, draw, describe) {
 	const c = new Canvas();
@@ -436,7 +396,9 @@ function drawEducation(c, school, y) {
 
 // ---------------------------------------------------------------- buttons
 
-async function button({ file, icon, text }) {
+const buttonFile = (text) => `button-${text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+
+async function button({ icon, text }) {
 	const c = new Canvas();
 	const size = 15;
 	const iconSize = 18;
@@ -447,28 +409,48 @@ async function button({ file, icon, text }) {
 	);
 	c.icon(icon, 16, (h - iconSize) / 2, iconSize, color.primaryLight);
 	c.text(text, 16 + iconSize + 10, 25, { family: "mono", weight: 500, size, fill: color.text });
-	await save(file, await c.render(w, h, text));
+	await save(buttonFile(text), await c.render(w, h, text));
+}
+
+// ---------------------------------------------------------------- readme
+
+/** Alt text for an attribute: plain ASCII quotes, HTML-escaped. */
+const alt = (s) => esc(s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"'));
+
+function readme() {
+	const links = buttons
+		.map((b) => `  <a href="${esc(b.link)}"><img src="assets/${buttonFile(b.text)}.svg" height="40" alt="${alt(b.text)}"></a>`)
+		.join("\n");
+	const card = (file, title) => `<img src="assets/${file}.svg" width="100%" alt="${alt(title)}">`;
+	const text = `<!-- Built by scripts/generate.mjs from content/site.json. Run \`npm run sync\` and \`npm run build\` instead of editing this file. -->
+
+<a href="${esc(siteUrl)}"><img src="assets/header.svg" width="100%" alt="${alt(headerTitle())}"></a>
+
+<p>
+${links}
+</p>
+
+${card("about", aboutTitle())}
+
+${card("experience", `Work Experience. ${site.work.map(describeWork).join(" ")}`)}
+
+${card("education", `Education. ${site.education.map(describeEducation).join(" ")}`)}
+`;
+	writeFileSync(join(root, "README.md"), text);
+	console.log("README.md");
 }
 
 // ---------------------------------------------------------------- build
 
+// Start clean so a removed social link does not leave its button behind.
+mkdirSync(out, { recursive: true });
+for (const file of readdirSync(out)) {
+	if (file.endsWith(".svg")) rmSync(join(out, file));
+}
+
 await header();
 await aboutCard();
-await listCard(
-	"experience",
-	"briefcase-business",
-	"Work Experience",
-	work,
-	drawWork,
-	(j) => `${j.title}, ${j.company}, ${j.duration}. ${j.description}`,
-);
-await listCard(
-	"education",
-	"graduation-cap",
-	"Education",
-	education,
-	drawEducation,
-	(s) => `${s.degreeType} in ${s.degree}, ${s.school}, ${s.graduation}, ${s.gpa}.`,
-);
+await listCard("experience", "briefcase-business", "Work Experience", site.work, drawWork, describeWork);
+await listCard("education", "graduation-cap", "Education", site.education, drawEducation, describeEducation);
 for (const b of buttons) await button(b);
-console.log(`Done. Links point at ${site}.`);
+readme();

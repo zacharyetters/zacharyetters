@@ -1,0 +1,100 @@
+{
+	"version": 1,
+	"name": "Zachary Etters",
+	"url": "https://www.zacharyetters.com/",
+	"overview": [
+		{
+			"icon": {
+				"type": "lucide",
+				"name": "graduation-cap"
+			},
+			"text": "M.S Cybersecurity at PSU"
+		},
+		{
+			"icon": {
+				"type": "lucide",
+				"name": "briefcase-business"
+			},
+			"text": "IT Consultant"
+		},
+		{
+			"icon": {
+				"type": "lucide",
+				"name": "earth"
+			},
+			"text": "State College, PA"
+		}
+	],
+	"socials": [
+		{
+			"icon": {
+				"type": "lucide",
+				"name": "linkedin"
+			},
+			"text": "LinkedIn",
+			"link": "https://www.linkedin.com/in/zacharyetters/"
+		},
+		{
+			"icon": {
+				"type": "lucide",
+				"name": "github"
+			},
+			"text": "GitHub",
+			"link": "https://github.com/zacharyetters"
+		},
+		{
+			"icon": {
+				"type": "lucide",
+				"name": "rss"
+			},
+			"text": "RSS Feed",
+			"link": "https://www.zacharyetters.com/rss.xml"
+		}
+	],
+	"about": [
+		"Hi, I’m Zachary.",
+		"I’m a cybersecurity and networking student currently pursuing my Master’s at Penn State. I use this portfolio to share projects, write-ups, and things I’m learning about security and infrastructure.",
+		"I’m especially interested in threat detection, network design, and building environments that are both secure and reliable.",
+		"Thanks for visiting."
+	],
+	"work": [
+		{
+			"title": "Security Analyst Intern",
+			"company": "Blue Mountain Quality Resources",
+			"duration": "June 2026 - July 2026",
+			"description": "Collaborated with the Information Security and Information Technology teams to gain a holistic understanding of enterprise IT."
+		},
+		{
+			"title": "IT Consultant",
+			"company": "Self-Employed",
+			"duration": "September 2019 - Present",
+			"description": "Providing IT consulting and support for my local community."
+		}
+	],
+	"education": [
+		{
+			"degreeType": "Master of Science (M.S)",
+			"degree": "Cybersecurity Analytics and Operations",
+			"school": "The Pennsylvania State University",
+			"location": "University Park, PA",
+			"gpa": "GPA: 4.0",
+			"graduation": "Expected December 2026"
+		},
+		{
+			"degreeType": "Bachelor of Science (B.S)",
+			"degree": "Network Administration and Engineering Technology",
+			"school": "Pennsylvania College of Technology",
+			"location": "Williamsport, PA",
+			"gpa": "GPA: 3.78",
+			"graduation": "May 2025"
+		},
+		{
+			"degreeType": "Associate of Applied Science (A.A.S)",
+			"degree": "Network and User Support",
+			"school": "Pennsylvania College of Technology",
+			"location": "Williamsport, PA",
+			"gpa": "GPA: 3.75",
+			"graduation": "May 2024"
+		}
+	]
+}
