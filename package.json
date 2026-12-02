@@ -1,0 +1,13 @@
+{
+  "name": "zacharyetters-profile",
+  "private": true,
+  "type": "module",
+  "description": "Builds the SVG cards for the GitHub profile README.",
+  "scripts": {
+    "build": "node scripts/generate.mjs"
+  },
+  "devDependencies": {
+    "fontkit": "^3.0.0",
+    "subset-font": "^2.10.0"
+  }
+}
