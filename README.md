@@ -10,7 +10,7 @@
   <a href="https://www.zacharyetters.com/rss.xml"><img src="assets/button-rss-feed.svg" height="40" alt="RSS Feed"></a>
 </p>
 
-<img src="assets/about.svg" width="100%" alt="About me. Hi, I'm Zachary. I'm a cybersecurity and networking student currently pursuing my Master's at Penn State. I use this portfolio to share projects, write-ups, and things I'm learning about security and infrastructure. I'm especially interested in threat detection, network design, and building environments that are both secure and reliable. Thanks for visiting. Focus areas: Cybersecurity; Governance, Risk &amp; Compliance (GRC); Network Design; Artificial Intelligence.">
+<img src="assets/about.svg" width="100%" alt="About me. Hi, I'm Zachary. I'm a cybersecurity and networking student currently pursuing my Master's at Penn State. I use this portfolio to share projects, write-ups, and things I'm learning about security and infrastructure. I'm especially interested in threat detection, network design, and building environments that are both secure and reliable. Thanks for visiting. Focus areas: Cybersecurity; Governance, Risk &amp; Compliance (GRC); Artificial Intelligence.">
 
 <img src="assets/experience.svg" width="100%" alt="Work Experience. Security Analyst Intern, Blue Mountain Quality Resources, June 2026 - July 2026. Collaborated with the Information Security and Information Technology teams to gain a holistic understanding of enterprise IT. IT Consultant, Self-Employed, September 2019 - Present. Providing IT consulting and support for my local community.">
 

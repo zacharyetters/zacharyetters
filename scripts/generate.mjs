@@ -29,7 +29,7 @@ const siteUrl = site.url.replace(/\/$/, "");
 
 // Profile-only text that the website does not publish.
 const tagline = ["Cybersecurity and network engineering,", "focused on secure, scalable systems."];
-const focus = ["Cybersecurity", "Governance, Risk & Compliance (GRC)", "Network Design", "Artificial Intelligence"];
+const focus = ["Cybersecurity", "Governance, Risk & Compliance (GRC)", "Artificial Intelligence"];
 
 // Buttons: the site's own sections, then its socials. GitHub links are left
 // out because the profile is already on GitHub.
