@@ -1,6 +1,6 @@
 <!-- Built by scripts/generate.mjs from content/site.json. Run `npm run sync` and `npm run build` instead of editing this file. -->
 
-<a href="https://www.zacharyetters.com" target="_blank" rel="noopener noreferrer"><img src="assets/header-2dbf3553.svg" width="100%" alt="Zachary Etters: Cybersecurity and artificial intelligence, with a focus on security risk and compliance. M.S Cybersecurity at PSU, IT Consultant, State College, PA."></a>
+<a href="https://www.zacharyetters.com" target="_blank" rel="noopener noreferrer"><img src="assets/header-d01433f6.svg" width="100%" alt="Zachary Etters: Cybersecurity and artificial intelligence, with a focus on governance, risk &amp; compliance (GRC). M.S Cybersecurity at PSU, IT Consultant, State College, PA."></a>
 
 <p>
   <a href="https://www.zacharyetters.com" target="_blank" rel="noopener noreferrer"><img src="assets/button-zacharyetters-com-9fd20ff5.svg" height="40" alt="zacharyetters.com"></a>
