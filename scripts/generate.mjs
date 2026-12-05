@@ -29,7 +29,7 @@ const site = JSON.parse(readFileSync(join(root, "content/site.json"), "utf8"));
 const siteUrl = site.url.replace(/\/$/, "");
 
 // Profile-only text that the website does not publish.
-const tagline = ["Cybersecurity and artificial intelligence,", "with a focus on governance, risk & compliance."];
+const tagline = ["Cybersecurity and artificial intelligence,", "with a focus on security risk and compliance."];
 const focus = ["Cybersecurity", "Governance, Risk & Compliance (GRC)", "Artificial Intelligence"];
 
 // Cards to show in README.md. Every card is still built into assets/ on each
