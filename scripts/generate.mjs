@@ -427,20 +427,17 @@ async function button({ icon, text }) {
 
 // ---------------------------------------------------------------- readme
 
-// Links open in a new tab so the profile stays open behind them.
-const newTab = 'target="_blank" rel="noopener noreferrer"';
-
 /** Alt text for an attribute: plain ASCII quotes, HTML-escaped. */
 const alt = (s) => esc(s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"'));
 
 function readme() {
 	const links = buttons
-		.map((b) => `  <a href="${esc(b.link)}" ${newTab}><img src="assets/${files.get(buttonFile(b.text))}" height="40" alt="${alt(b.text)}"></a>`)
+		.map((b) => `  <a href="${esc(b.link)}"><img src="assets/${files.get(buttonFile(b.text))}" height="40" alt="${alt(b.text)}"></a>`)
 		.join("\n");
 	const card = (file, title) => `<img src="assets/${files.get(file)}" width="100%" alt="${alt(title)}">`;
 	const text = `<!-- Built by scripts/generate.mjs from content/site.json. Run \`npm run sync\` and \`npm run build\` instead of editing this file. -->
 
-<a href="${esc(siteUrl)}" ${newTab}><img src="assets/${files.get("header")}" width="100%" alt="${alt(headerTitle())}"></a>
+<a href="${esc(siteUrl)}"><img src="assets/${files.get("header")}" width="100%" alt="${alt(headerTitle())}"></a>
 
 <p>
 ${links}
